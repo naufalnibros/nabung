@@ -1,8 +1,8 @@
 <template>
-  <div class="min-h-full bg-slate-100">
+  <div class="min-h-full bg-transparent">
     <!-- Header -->
-    <div class="bg-white px-5 pt-12 pb-4 border-b border-slate-100">
-      <h1 class="text-xl font-bold text-slate-900 mb-3">Transaksi</h1>
+    <div class="glass-header px-5 pt-12 pb-4">
+      <h1 class="text-xl font-bold text-white mb-3">Transaksi</h1>
 
       <!-- Filter tabs -->
       <div class="flex gap-2 overflow-x-auto no-scrollbar pb-1">
@@ -11,7 +11,7 @@
           :key="f.value"
           @click="activeFilter = f.value"
           class="flex-shrink-0 px-4 py-1.5 rounded-full text-sm font-medium transition-all"
-          :class="activeFilter === f.value ? 'bg-primary-600 text-white' : 'bg-slate-100 text-slate-600'"
+          :class="activeFilter === f.value ? 'bg-primary-600 text-white' : 'bg-white/10 text-white/65'"
         >
           {{ f.label }}
         </button>
@@ -20,15 +20,15 @@
 
     <!-- Search -->
     <div class="px-5 py-3">
-      <div class="flex items-center gap-3 bg-white rounded-ios px-4 py-2.5 shadow-ios-card">
-        <SearchIcon class="w-4 h-4 text-slate-400 flex-shrink-0" />
+      <div class="flex items-center gap-3 glass-card rounded-ios px-4 py-2.5">
+        <SearchIcon class="w-4 h-4 text-white/45 flex-shrink-0" />
         <input
           v-model="searchQuery"
           type="text"
           placeholder="Cari transaksi..."
-          class="flex-1 text-sm text-slate-900 outline-none placeholder:text-slate-400 bg-transparent"
+          class="flex-1 text-sm text-white outline-none placeholder:text-white/45 bg-transparent"
         />
-        <button v-if="searchQuery" @click="searchQuery = ''" class="text-slate-400">
+        <button v-if="searchQuery" @click="searchQuery = ''" class="text-white/45">
           <XIcon class="w-4 h-4" />
         </button>
       </div>
@@ -36,7 +36,7 @@
 
     <!-- Grouped transactions -->
     <div class="px-5 pb-6 space-y-4">
-      <div v-if="!filteredGroups.length" class="text-center py-16 text-slate-400">
+      <div v-if="!filteredGroups.length" class="text-center py-16 text-white/45">
         <p class="text-4xl mb-3">🔍</p>
         <p class="font-medium">Tidak ada transaksi</p>
         <p class="text-sm mt-1">Coba ubah filter atau kata kunci pencarian</p>
@@ -45,16 +45,16 @@
       <div v-for="[date, txs] in filteredGroups" :key="date">
         <!-- Date header -->
         <div class="flex items-center justify-between mb-2">
-          <span class="text-xs font-semibold text-slate-500 uppercase tracking-wide">
+          <span class="text-xs font-semibold text-white/55 uppercase tracking-wide">
             {{ formatDate(date, 'long') }}
           </span>
-          <span class="text-xs text-slate-400">
+          <span class="text-xs text-white/45">
             {{ getDailyBalance(txs) }}
           </span>
         </div>
 
         <!-- Transactions -->
-        <div class="bg-white rounded-ios-xl shadow-ios-card overflow-hidden">
+        <div class="glass-card rounded-ios-xl overflow-hidden">
           <TransactionItem v-for="tx in txs" :key="tx.id" :transaction="tx" />
         </div>
       </div>

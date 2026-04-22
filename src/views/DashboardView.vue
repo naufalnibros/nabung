@@ -1,7 +1,7 @@
 <template>
-  <div class="min-h-full bg-slate-100">
+  <div class="min-h-full bg-transparent">
     <!-- Header -->
-    <div class="bg-gradient-to-br from-primary-700 to-primary-500 text-white px-5 pt-12 pb-8 relative overflow-hidden">
+    <div class="bg-gradient-to-br from-white/20 to-white/8 text-white px-5 pt-12 pb-8 relative overflow-hidden" style="backdrop-filter:blur(20px);border-bottom:1px solid rgba(255,255,255,0.18)">
       <div class="absolute inset-0 opacity-10">
         <div class="absolute -top-10 -right-10 w-48 h-48 rounded-full bg-white" />
         <div class="absolute -bottom-16 -left-8 w-56 h-56 rounded-full bg-white" />
@@ -18,7 +18,7 @@
         </div>
 
         <!-- Total Balance Card -->
-        <div class="bg-white/15 backdrop-blur-sm rounded-ios-xl p-4">
+        <div class="bg-white/15 backdrop-blur-sm border border-white/20 rounded-ios-xl p-4">
           <p class="text-primary-100 text-xs font-medium mb-1">Total Saldo</p>
           <p class="text-3xl font-bold tracking-tight">{{ formatCurrency(totalBalance) }}</p>
           <div class="flex gap-4 mt-3">
@@ -43,14 +43,14 @@
         <div
           v-for="wallet in wallets"
           :key="wallet.id"
-          class="flex-shrink-0 bg-white rounded-ios-lg px-4 py-3 shadow-ios-card flex items-center gap-3 min-w-[160px]"
+          class="flex-shrink-0 glass-card rounded-ios-lg px-4 py-3 flex items-center gap-3 min-w-[160px]"
         >
           <div class="w-9 h-9 rounded-full flex items-center justify-center text-xl" :style="{ backgroundColor: wallet.color + '20' }">
             {{ wallet.icon }}
           </div>
           <div>
-            <p class="text-xs text-slate-500 font-medium">{{ wallet.name }}</p>
-            <p class="text-sm font-bold text-slate-800">{{ formatCurrency(wallet.balance, true) }}</p>
+            <p class="text-xs text-white/55 font-medium">{{ wallet.name }}</p>
+            <p class="text-sm font-bold text-white/90">{{ formatCurrency(wallet.balance, true) }}</p>
           </div>
         </div>
       </div>
@@ -58,10 +58,10 @@
 
     <!-- Cash Flow Chart -->
     <div class="px-5 mb-4">
-      <div class="bg-white rounded-ios-xl shadow-ios-card p-4">
+      <div class="glass-card rounded-ios-xl p-4">
         <div class="flex items-center justify-between mb-4">
-          <h2 class="font-semibold text-slate-800">Arus Kas</h2>
-          <span class="text-xs text-slate-500 bg-slate-100 px-2 py-1 rounded-full">6 Bulan</span>
+          <h2 class="font-semibold text-white/90">Arus Kas</h2>
+          <span class="text-xs text-white/55 bg-white/10 px-2 py-1 rounded-full">6 Bulan</span>
         </div>
         <CashFlowChart :data="dashboard?.cashFlow ?? []" />
       </div>
@@ -70,8 +70,8 @@
     <!-- Active Budgets -->
     <div class="px-5 mb-4">
       <div class="flex items-center justify-between mb-3">
-        <h2 class="font-semibold text-slate-800">Anggaran Aktif</h2>
-        <RouterLink to="/budget" class="text-xs text-primary-600 font-medium">Lihat semua</RouterLink>
+        <h2 class="font-semibold text-white/90">Anggaran Aktif</h2>
+        <RouterLink to="/budget" class="text-xs text-primary-300 font-medium">Lihat semua</RouterLink>
       </div>
       <div class="space-y-2">
         <BudgetCard
@@ -86,8 +86,8 @@
     <!-- Savings Goals -->
     <div class="px-5 mb-4">
       <div class="flex items-center justify-between mb-3">
-        <h2 class="font-semibold text-slate-800">Target Tabungan</h2>
-        <RouterLink to="/savings" class="text-xs text-primary-600 font-medium">Lihat semua</RouterLink>
+        <h2 class="font-semibold text-white/90">Target Tabungan</h2>
+        <RouterLink to="/savings" class="text-xs text-primary-300 font-medium">Lihat semua</RouterLink>
       </div>
       <div class="space-y-2">
         <GoalCard
@@ -102,16 +102,16 @@
     <!-- Recent Transactions -->
     <div class="px-5 mb-6">
       <div class="flex items-center justify-between mb-3">
-        <h2 class="font-semibold text-slate-800">Transaksi Terbaru</h2>
-        <RouterLink to="/transactions" class="text-xs text-primary-600 font-medium">Lihat semua</RouterLink>
+        <h2 class="font-semibold text-white/90">Transaksi Terbaru</h2>
+        <RouterLink to="/transactions" class="text-xs text-primary-300 font-medium">Lihat semua</RouterLink>
       </div>
-      <div class="bg-white rounded-ios-xl shadow-ios-card overflow-hidden">
+      <div class="glass-card rounded-ios-xl overflow-hidden">
         <TransactionItem
           v-for="tx in recentTransactions"
           :key="tx.id"
           :transaction="tx"
         />
-        <div v-if="!recentTransactions.length" class="py-8 text-center text-slate-400 text-sm">
+        <div v-if="!recentTransactions.length" class="py-8 text-center text-white/45 text-sm">
           Belum ada transaksi
         </div>
       </div>

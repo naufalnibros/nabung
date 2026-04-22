@@ -33,14 +33,16 @@ export default {
         sans: ['-apple-system', 'BlinkMacSystemFont', 'SF Pro Display', 'Segoe UI', 'sans-serif'],
       },
       borderRadius: {
-        'ios': '12px',
-        'ios-lg': '16px',
-        'ios-xl': '20px',
+        'ios': '8px',
+        'ios-lg': '10px',
+        'ios-xl': '14px',
       },
       boxShadow: {
-        'ios-card': '0 2px 12px rgba(0,0,0,0.08)',
-        'ios-sheet': '0 -4px 24px rgba(0,0,0,0.12)',
-        'ios-nav': '0 -1px 0 rgba(0,0,0,0.1)',
+        'ios-card': '0 2px 12px rgba(0,0,0,0.06)',
+        'ios-sheet': '0 -8px 32px rgba(0,0,0,0.14)',
+        'ios-nav': '0 -1px 0 rgba(0,0,0,0.08)',
+        'glass': '0 4px 24px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04)',
+        'glass-lg': '0 8px 32px rgba(0,0,0,0.1), 0 2px 4px rgba(0,0,0,0.06)',
       },
       screens: {
         'mobile': {'max': '430px'},

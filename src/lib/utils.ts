@@ -44,9 +44,9 @@ export const getProgressColor = (percent: number): string => {
 }
 
 export const getBudgetStatusColor = (percent: number): string => {
-  if (percent >= 100) return 'text-red-600 bg-red-50'
-  if (percent >= 80) return 'text-amber-600 bg-amber-50'
-  return 'text-emerald-600 bg-emerald-50'
+  if (percent >= 100) return 'text-red-300 bg-red-500/20'
+  if (percent >= 80) return 'text-amber-300 bg-amber-500/20'
+  return 'text-emerald-300 bg-emerald-500/20'
 }
 
 export const generateId = (): string => `id-${Date.now()}-${Math.random().toString(36).slice(2)}`

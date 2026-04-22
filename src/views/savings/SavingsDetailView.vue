@@ -1,12 +1,12 @@
 <template>
-  <div class="min-h-full bg-slate-100" v-if="goal">
+  <div class="min-h-full bg-transparent" v-if="goal">
     <!-- Header -->
-    <div class="bg-white px-5 pt-12 pb-5 border-b border-slate-100">
+    <div class="glass-header px-5 pt-12 pb-5">
       <div class="flex items-center gap-3 mb-4">
-        <RouterLink to="/savings" class="text-slate-400">
+        <RouterLink to="/savings" class="text-white/60">
           <ChevronLeftIcon class="w-6 h-6" />
         </RouterLink>
-        <h1 class="text-xl font-bold text-slate-900 flex-1">{{ goal.name }}</h1>
+        <h1 class="text-xl font-bold text-white flex-1">{{ goal.name }}</h1>
       </div>
 
       <!-- Progress summary card -->
@@ -31,7 +31,7 @@
         </div>
         <div class="flex justify-between items-center">
           <span class="text-xs text-amber-100">{{ percent }}% tercapai</span>
-          <span class="text-xs font-semibold text-white">
+          <span class="text-xs font-semibold text-white/90">
             <span v-if="goal.status !== 'completed'">Sisa {{ formatCurrency(goal.targetAmount - goal.currentAmount, true) }}</span>
             <span v-else>🎉 Target tercapai!</span>
           </span>
@@ -41,23 +41,23 @@
 
     <!-- Milestone tracker -->
     <div class="px-5 mt-4">
-      <h2 class="font-semibold text-slate-800 mb-3">Pencapaian</h2>
-      <div class="bg-white rounded-ios-xl shadow-ios-card p-4">
+      <h2 class="font-semibold text-white/90 mb-3">Pencapaian</h2>
+      <div class="glass-card rounded-ios-xl p-4">
         <div class="flex items-center justify-between">
           <div v-for="(milestone, i) in milestones" :key="milestone.percent" class="flex flex-col items-center flex-1">
             <div class="relative flex items-center w-full" v-if="i < milestones.length - 1">
               <div
                 class="w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold z-10 flex-shrink-0"
-                :class="percent >= milestone.percent ? 'bg-emerald-500 text-white' : 'bg-slate-200 text-slate-400'"
+                :class="percent >= milestone.percent ? 'bg-emerald-500/150 text-white' : 'bg-slate-200 text-white/45'"
               >
                 {{ milestone.percent >= 100 ? '🏆' : '✓' }}
               </div>
-              <div class="flex-1 h-0.5 mx-1" :class="percent >= milestones[i+1].percent ? 'bg-emerald-400' : 'bg-slate-200'" />
+              <div class="flex-1 h-0.5 mx-1" :class="percent >= milestones[i+1].percent ? 'bg-emerald-400' : 'bg-white/15'" />
             </div>
-            <div v-else class="w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold" :class="percent >= 100 ? 'bg-emerald-500 text-white' : 'bg-slate-200 text-slate-400'">
+            <div v-else class="w-6 h-6 rounded-full flex items-center justify-center text-xs font-bold" :class="percent >= 100 ? 'bg-emerald-500/150 text-white' : 'bg-slate-200 text-white/45'">
               🏆
             </div>
-            <span class="text-[10px] text-slate-500 mt-1">{{ milestone.label }}</span>
+            <span class="text-[10px] text-white/55 mt-1">{{ milestone.label }}</span>
           </div>
         </div>
       </div>
@@ -65,21 +65,21 @@
 
     <!-- Details -->
     <div class="px-5 mt-4">
-      <div class="bg-white rounded-ios-xl shadow-ios-card p-4 space-y-3">
+      <div class="glass-card rounded-ios-xl p-4 space-y-3">
         <div class="flex justify-between">
-          <span class="text-sm text-slate-500">Tenggat</span>
-          <span class="text-sm font-medium text-slate-800">{{ formatDate(goal.deadline, 'long') }}</span>
+          <span class="text-sm text-white/55">Tenggat</span>
+          <span class="text-sm font-medium text-white/90">{{ formatDate(goal.deadline, 'long') }}</span>
         </div>
         <div class="flex justify-between">
-          <span class="text-sm text-slate-500">Rekening Sumber</span>
-          <span class="text-sm font-medium text-slate-800">{{ walletName }}</span>
+          <span class="text-sm text-white/55">Rekening Sumber</span>
+          <span class="text-sm font-medium text-white/90">{{ walletName }}</span>
         </div>
         <div v-if="goal.note" class="flex justify-between">
-          <span class="text-sm text-slate-500">Catatan</span>
-          <span class="text-sm font-medium text-slate-800 text-right max-w-[60%]">{{ goal.note }}</span>
+          <span class="text-sm text-white/55">Catatan</span>
+          <span class="text-sm font-medium text-white/90 text-right max-w-[60%]">{{ goal.note }}</span>
         </div>
-        <div v-if="monthlySaving > 0 && goal.status === 'active'" class="pt-2 border-t border-slate-100">
-          <p class="text-xs text-blue-600 bg-blue-50 rounded-ios px-3 py-2">
+        <div v-if="monthlySaving > 0 && goal.status === 'active'" class="pt-2 border-t border-white/15">
+          <p class="text-xs text-blue-200 bg-blue-500/20 border border-blue-400/25 rounded-ios px-3 py-2">
             💡 Perlu menabung ±<strong>{{ formatCurrency(monthlySaving, true) }}</strong>/bulan untuk mencapai target.
           </p>
         </div>
@@ -99,23 +99,23 @@
 
     <!-- Contribution history -->
     <div class="px-5 mt-4 pb-6">
-      <h2 class="font-semibold text-slate-800 mb-3">Riwayat Setoran</h2>
-      <div class="bg-white rounded-ios-xl shadow-ios-card overflow-hidden">
+      <h2 class="font-semibold text-white/90 mb-3">Riwayat Setoran</h2>
+      <div class="glass-card rounded-ios-xl overflow-hidden">
         <div
           v-for="c in [...goal.contributions].reverse()"
           :key="c.id"
-          class="flex items-center gap-3 px-4 py-3 border-b border-slate-50 last:border-0"
+          class="flex items-center gap-3 px-4 py-3 border-b border-white/10 last:border-0"
         >
-          <div class="w-9 h-9 rounded-full bg-amber-100 flex items-center justify-center text-sm font-bold text-amber-700">
+          <div class="w-9 h-9 rounded-full bg-white/15 flex items-center justify-center text-sm font-bold text-white">
             {{ c.userName[0] }}
           </div>
           <div class="flex-1">
-            <p class="text-sm font-medium text-slate-800">{{ c.userName }}</p>
-            <p class="text-xs text-slate-400">{{ c.note ?? 'Setoran' }} · {{ formatDate(c.date, 'short') }}</p>
+            <p class="text-sm font-medium text-white/90">{{ c.userName }}</p>
+            <p class="text-xs text-white/45">{{ c.note ?? 'Setoran' }} · {{ formatDate(c.date, 'short') }}</p>
           </div>
-          <p class="text-sm font-semibold text-emerald-600">+{{ formatCurrency(c.amount, true) }}</p>
+          <p class="text-sm font-semibold text-emerald-400">+{{ formatCurrency(c.amount, true) }}</p>
         </div>
-        <div v-if="!goal.contributions.length" class="py-8 text-center text-slate-400 text-sm">
+        <div v-if="!goal.contributions.length" class="py-8 text-center text-white/45 text-sm">
           Belum ada setoran
         </div>
       </div>
@@ -127,7 +127,7 @@
     </Teleport>
   </div>
 
-  <div v-else class="flex items-center justify-center min-h-screen text-slate-400">
+  <div v-else class="flex items-center justify-center min-h-screen text-white/45">
     Target tidak ditemukan
   </div>
 </template>

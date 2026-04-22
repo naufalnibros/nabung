@@ -7,7 +7,16 @@
     -webkit-tap-highlight-color: transparent;
   }
   body {
-    @apply bg-slate-100 text-slate-900 font-sans;
+    /* Deep blue glassmorphism mesh background */
+    background-color: #0a1628;
+    background-image:
+      radial-gradient(ellipse at 15% 10%, rgba(59, 130, 246, 0.55) 0%, transparent 52%),
+      radial-gradient(ellipse at 82% 18%, rgba(99, 102, 241, 0.40) 0%, transparent 48%),
+      radial-gradient(ellipse at 50% 75%, rgba(37, 99, 235, 0.45) 0%, transparent 55%),
+      radial-gradient(ellipse at 8%  88%, rgba(14, 165, 233, 0.22) 0%, transparent 42%),
+      radial-gradient(ellipse at 90% 80%, rgba(67, 56, 202, 0.28) 0%, transparent 45%);
+    background-attachment: fixed;
+    @apply text-white font-sans;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     overscroll-behavior: none;
@@ -22,11 +31,57 @@
   .safe-bottom {
     padding-bottom: max(env(safe-area-inset-bottom), 0.5rem);
   }
-  .no-scrollbar::-webkit-scrollbar {
-    display: none;
+
+  /* ── Glass levels — tuned for dark blue background ── */
+  .glass-card {
+    background: rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.18);
   }
-  .no-scrollbar {
-    -ms-overflow-style: none;
-    scrollbar-width: none;
+  .glass-header {
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(24px);
+    -webkit-backdrop-filter: blur(24px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.14);
   }
+  .glass-surface {
+    background: rgba(255, 255, 255, 0.10);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.16);
+  }
+  .glass-input {
+    background: rgba(255, 255, 255, 0.10);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    color: white;
+    transition: all 0.2s;
+  }
+  .glass-input::placeholder {
+    color: rgba(255, 255, 255, 0.35);
+  }
+  .glass-input:focus,
+  .glass-input:focus-within {
+    border-color: rgba(147, 197, 253, 0.6);
+    box-shadow: 0 0 0 3px rgba(147, 197, 253, 0.15);
+    outline: none;
+  }
+  .glass-pill {
+    background: rgba(255, 255, 255, 0.10);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+  }
+  .glass-sheet {
+    background: rgba(15, 36, 80, 0.75);
+    backdrop-filter: blur(32px);
+    -webkit-backdrop-filter: blur(32px);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+  }
+
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+  .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 }

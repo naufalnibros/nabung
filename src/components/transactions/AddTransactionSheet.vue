@@ -12,17 +12,17 @@
   <Transition name="sheet">
     <div
       v-if="modelValue"
-      class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md bg-white rounded-t-2xl z-50 shadow-ios-sheet pb-safe"
+      class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md glass-sheet rounded-t-xl z-50 shadow-ios-sheet pb-safe"
     >
       <!-- Handle -->
       <div class="flex justify-center pt-3 pb-2">
-        <div class="w-10 h-1 bg-slate-300 rounded-full" />
+        <div class="w-10 h-1 bg-white/25 rounded-full" />
       </div>
 
       <!-- Header -->
-      <div class="flex items-center justify-between px-5 pb-4 border-b border-slate-100">
-        <h2 class="text-lg font-semibold text-slate-900">Catat Transaksi</h2>
-        <button @click="emit('update:modelValue', false)" class="text-slate-400 hover:text-slate-600 p-1">
+      <div class="flex items-center justify-between px-5 pb-4 border-b border-white/15">
+        <h2 class="text-lg font-semibold text-white">Catat Transaksi</h2>
+        <button @click="emit('update:modelValue', false)" class="text-white/45 hover:text-white/65 p-1">
           <XIcon class="w-5 h-5" />
         </button>
       </div>
@@ -34,7 +34,7 @@
           :key="t.value"
           @click="form.type = t.value"
           class="flex-1 py-2 rounded-xl text-sm font-medium transition-all"
-          :class="form.type === t.value ? t.activeClass : 'bg-slate-100 text-slate-500'"
+          :class="form.type === t.value ? t.activeClass : 'bg-white/10 text-white/50'"
         >
           {{ t.label }}
         </button>
@@ -44,43 +44,43 @@
       <div class="px-5 pt-4 pb-6 space-y-4">
         <!-- Amount -->
         <div>
-          <label class="text-xs font-medium text-slate-500 mb-1 block">Nominal</label>
-          <div class="flex items-center bg-slate-50 border border-slate-200 rounded-ios px-4 py-3 focus-within:border-primary-400 focus-within:ring-2 focus-within:ring-primary-100 transition-all">
-            <span class="text-slate-500 text-sm mr-2 font-medium">Rp</span>
+          <label class="text-xs font-medium text-white/55 mb-1 block">Nominal</label>
+          <div class="flex items-center glass-input rounded-ios px-4 py-3 focus-within:border-primary-400 focus-within:ring-2 focus-within:ring-white/20 transition-all">
+            <span class="text-white/55 text-sm mr-2 font-medium">Rp</span>
             <input
               v-model="amountInput"
               type="number"
               inputmode="numeric"
               placeholder="0"
-              class="flex-1 bg-transparent text-slate-900 font-semibold text-lg outline-none placeholder:text-slate-300"
+              class="flex-1 bg-transparent text-white font-semibold text-lg outline-none placeholder:text-white/40"
             />
           </div>
-          <p v-if="errors.amount" class="text-xs text-red-500 mt-1">{{ errors.amount }}</p>
+          <p v-if="errors.amount" class="text-xs text-red-400 mt-1">{{ errors.amount }}</p>
         </div>
 
         <!-- Category -->
         <div>
-          <label class="text-xs font-medium text-slate-500 mb-1 block">Kategori</label>
+          <label class="text-xs font-medium text-white/55 mb-1 block">Kategori</label>
           <select
             v-model="form.categoryId"
-            class="w-full bg-slate-50 border border-slate-200 rounded-ios px-4 py-3 text-sm text-slate-900 outline-none focus:border-primary-400 focus:ring-2 focus:ring-primary-100 transition-all"
+            class="w-full glass-input rounded-ios px-4 py-3 text-sm text-white outline-none focus:border-primary-400 focus:ring-2 focus:ring-white/20 transition-all"
           >
             <option value="">Pilih kategori...</option>
             <option v-for="cat in filteredCategories" :key="cat.id" :value="cat.id">
               {{ cat.icon }} {{ cat.name }}
             </option>
           </select>
-          <p v-if="errors.categoryId" class="text-xs text-red-500 mt-1">{{ errors.categoryId }}</p>
+          <p v-if="errors.categoryId" class="text-xs text-red-400 mt-1">{{ errors.categoryId }}</p>
         </div>
 
         <!-- Wallet -->
         <div>
-          <label class="text-xs font-medium text-slate-500 mb-1 block">
+          <label class="text-xs font-medium text-white/55 mb-1 block">
             {{ form.type === 'transfer' ? 'Dari Rekening' : 'Rekening' }}
           </label>
           <select
             v-model="form.walletId"
-            class="w-full bg-slate-50 border border-slate-200 rounded-ios px-4 py-3 text-sm text-slate-900 outline-none focus:border-primary-400 focus:ring-2 focus:ring-primary-100 transition-all"
+            class="w-full glass-input rounded-ios px-4 py-3 text-sm text-white outline-none focus:border-primary-400 focus:ring-2 focus:ring-white/20 transition-all"
           >
             <option v-for="w in walletStore.wallets" :key="w.id" :value="w.id">
               {{ w.icon }} {{ w.name }} ({{ formatCurrency(w.balance, true) }})
@@ -90,10 +90,10 @@
 
         <!-- To Wallet (transfer only) -->
         <div v-if="form.type === 'transfer'">
-          <label class="text-xs font-medium text-slate-500 mb-1 block">Ke Rekening</label>
+          <label class="text-xs font-medium text-white/55 mb-1 block">Ke Rekening</label>
           <select
             v-model="form.toWalletId"
-            class="w-full bg-slate-50 border border-slate-200 rounded-ios px-4 py-3 text-sm text-slate-900 outline-none focus:border-primary-400 focus:ring-2 focus:ring-primary-100 transition-all"
+            class="w-full glass-input rounded-ios px-4 py-3 text-sm text-white outline-none focus:border-primary-400 focus:ring-2 focus:ring-white/20 transition-all"
           >
             <option value="">Pilih rekening tujuan...</option>
             <option v-for="w in walletStore.wallets.filter(w => w.id !== form.walletId)" :key="w.id" :value="w.id">
@@ -104,23 +104,23 @@
 
         <!-- Description -->
         <div>
-          <label class="text-xs font-medium text-slate-500 mb-1 block">Keterangan</label>
+          <label class="text-xs font-medium text-white/55 mb-1 block">Keterangan</label>
           <input
             v-model="form.description"
             type="text"
             placeholder="Tulis keterangan..."
-            class="w-full bg-slate-50 border border-slate-200 rounded-ios px-4 py-3 text-sm text-slate-900 outline-none focus:border-primary-400 focus:ring-2 focus:ring-primary-100 transition-all placeholder:text-slate-300"
+            class="w-full glass-input rounded-ios px-4 py-3 text-sm text-white outline-none focus:border-primary-400 focus:ring-2 focus:ring-white/20 transition-all placeholder:text-white/40"
           />
-          <p v-if="errors.description" class="text-xs text-red-500 mt-1">{{ errors.description }}</p>
+          <p v-if="errors.description" class="text-xs text-red-400 mt-1">{{ errors.description }}</p>
         </div>
 
         <!-- Date -->
         <div>
-          <label class="text-xs font-medium text-slate-500 mb-1 block">Tanggal</label>
+          <label class="text-xs font-medium text-white/55 mb-1 block">Tanggal</label>
           <input
             v-model="form.date"
             type="date"
-            class="w-full bg-slate-50 border border-slate-200 rounded-ios px-4 py-3 text-sm text-slate-900 outline-none focus:border-primary-400 focus:ring-2 focus:ring-primary-100 transition-all"
+            class="w-full glass-input rounded-ios px-4 py-3 text-sm text-white outline-none focus:border-primary-400 focus:ring-2 focus:ring-white/20 transition-all"
           />
         </div>
 
@@ -169,9 +169,9 @@ const form = ref({
 })
 
 const types = [
-  { value: 'expense' as TransactionType, label: '💸 Pengeluaran', activeClass: 'bg-red-100 text-red-700' },
-  { value: 'income' as TransactionType, label: '💰 Pemasukan', activeClass: 'bg-emerald-100 text-emerald-700' },
-  { value: 'transfer' as TransactionType, label: '🔄 Transfer', activeClass: 'bg-indigo-100 text-indigo-700' },
+  { value: 'expense' as TransactionType, label: '💸 Pengeluaran', activeClass: 'bg-red-400/30 text-red-200 border border-red-300/30' },
+  { value: 'income' as TransactionType, label: '💰 Pemasukan', activeClass: 'bg-emerald-400/30 text-emerald-200 border border-emerald-300/30' },
+  { value: 'transfer' as TransactionType, label: '🔄 Transfer', activeClass: 'bg-blue-400/30 text-blue-200 border border-blue-300/30' },
 ]
 
 const filteredCategories = computed(() => {

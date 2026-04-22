@@ -6,14 +6,14 @@
 
   <!-- Sheet -->
   <Transition name="sheet">
-    <div v-if="modelValue" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md bg-white rounded-t-2xl z-50 shadow-ios-sheet">
+    <div v-if="modelValue" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md glass-sheet rounded-t-xl z-50 shadow-ios-sheet">
       <div class="flex justify-center pt-3 pb-2">
-        <div class="w-10 h-1 bg-slate-300 rounded-full" />
+        <div class="w-10 h-1 bg-white/25 rounded-full" />
       </div>
 
-      <div class="flex items-center justify-between px-5 pb-4 border-b border-slate-100">
-        <h2 class="text-lg font-semibold text-slate-900">Buat Anggaran</h2>
-        <button @click="emit('update:modelValue', false)" class="text-slate-400 p-1">
+      <div class="flex items-center justify-between px-5 pb-4 border-b border-white/15">
+        <h2 class="text-lg font-semibold text-white">Buat Anggaran</h2>
+        <button @click="emit('update:modelValue', false)" class="text-white/45 p-1">
           <XIcon class="w-5 h-5" />
         </button>
       </div>
@@ -21,52 +21,52 @@
       <div class="px-5 pt-4 pb-8 space-y-4 overflow-y-auto max-h-[70vh]">
         <!-- Name -->
         <div>
-          <label class="text-xs font-medium text-slate-500 mb-1 block">Nama Anggaran</label>
+          <label class="text-xs font-medium text-white/55 mb-1 block">Nama Anggaran</label>
           <input
             v-model="form.name"
             type="text"
             placeholder="Contoh: Makan & Minum"
-            class="w-full bg-slate-50 border border-slate-200 rounded-ios px-4 py-3 text-sm text-slate-900 outline-none focus:border-primary-400 focus:ring-2 focus:ring-primary-100 transition-all placeholder:text-slate-300"
+            class="w-full glass-input rounded-ios px-4 py-3 text-sm text-white outline-none focus:border-primary-400 focus:ring-2 focus:ring-white/20 transition-all placeholder:text-white/40"
           />
-          <p v-if="errors.name" class="text-xs text-red-500 mt-1">{{ errors.name }}</p>
+          <p v-if="errors.name" class="text-xs text-red-400 mt-1">{{ errors.name }}</p>
         </div>
 
         <!-- Category -->
         <div>
-          <label class="text-xs font-medium text-slate-500 mb-1 block">Kategori</label>
-          <select v-model="form.categoryId" class="w-full bg-slate-50 border border-slate-200 rounded-ios px-4 py-3 text-sm text-slate-900 outline-none focus:border-primary-400 focus:ring-2 focus:ring-primary-100 transition-all">
+          <label class="text-xs font-medium text-white/55 mb-1 block">Kategori</label>
+          <select v-model="form.categoryId" class="w-full glass-input rounded-ios px-4 py-3 text-sm text-white outline-none focus:border-primary-400 focus:ring-2 focus:ring-white/20 transition-all">
             <option value="">Pilih kategori...</option>
             <option v-for="cat in categories" :key="cat.id" :value="cat.id">{{ cat.icon }} {{ cat.name }}</option>
           </select>
-          <p v-if="errors.categoryId" class="text-xs text-red-500 mt-1">{{ errors.categoryId }}</p>
+          <p v-if="errors.categoryId" class="text-xs text-red-400 mt-1">{{ errors.categoryId }}</p>
         </div>
 
         <!-- Limit Amount -->
         <div>
-          <label class="text-xs font-medium text-slate-500 mb-1 block">Limit Anggaran</label>
-          <div class="flex items-center bg-slate-50 border border-slate-200 rounded-ios px-4 py-3 focus-within:border-primary-400 focus-within:ring-2 focus-within:ring-primary-100 transition-all">
-            <span class="text-slate-500 text-sm mr-2 font-medium">Rp</span>
+          <label class="text-xs font-medium text-white/55 mb-1 block">Limit Anggaran</label>
+            <div class="flex items-center glass-input rounded-ios px-4 py-3 focus-within:border-primary-400 focus-within:ring-2 focus-within:ring-white/20 transition-all">
+            <span class="text-white/55 text-sm mr-2 font-medium">Rp</span>
             <input
               v-model="limitInput"
               type="number"
               inputmode="numeric"
               placeholder="0"
-              class="flex-1 bg-transparent text-slate-900 font-semibold text-lg outline-none placeholder:text-slate-300"
+              class="flex-1 bg-transparent text-white font-semibold text-lg outline-none placeholder:text-white/40"
             />
           </div>
-          <p v-if="errors.limit" class="text-xs text-red-500 mt-1">{{ errors.limit }}</p>
+          <p v-if="errors.limit" class="text-xs text-red-400 mt-1">{{ errors.limit }}</p>
         </div>
 
         <!-- Period -->
         <div>
-          <label class="text-xs font-medium text-slate-500 mb-1 block">Periode</label>
+          <label class="text-xs font-medium text-white/55 mb-1 block">Periode</label>
           <div class="flex gap-2">
             <button
               v-for="p in periods"
               :key="p.value"
               @click="form.period = p.value"
               class="flex-1 py-2.5 rounded-ios text-sm font-medium border transition-all"
-              :class="form.period === p.value ? 'bg-primary-50 border-primary-300 text-primary-700' : 'bg-slate-50 border-slate-200 text-slate-600'"
+              :class="form.period === p.value ? 'bg-white/20 border-white/40 text-white' : 'bg-white/8 border-white/15 text-white/55'"
             >
               {{ p.label }}
             </button>
@@ -76,25 +76,25 @@
         <!-- Date Range -->
         <div class="grid grid-cols-2 gap-3">
           <div>
-            <label class="text-xs font-medium text-slate-500 mb-1 block">Mulai</label>
-            <input v-model="form.startDate" type="date" class="w-full bg-slate-50 border border-slate-200 rounded-ios px-3 py-2.5 text-sm text-slate-900 outline-none focus:border-primary-400 transition-all" />
+            <label class="text-xs font-medium text-white/55 mb-1 block">Mulai</label>
+            <input v-model="form.startDate" type="date" class="w-full glass-input rounded-ios px-3 py-2.5 text-sm text-white outline-none focus:border-primary-400 transition-all" />
           </div>
           <div>
-            <label class="text-xs font-medium text-slate-500 mb-1 block">Selesai</label>
-            <input v-model="form.endDate" type="date" class="w-full bg-slate-50 border border-slate-200 rounded-ios px-3 py-2.5 text-sm text-slate-900 outline-none focus:border-primary-400 transition-all" />
+            <label class="text-xs font-medium text-white/55 mb-1 block">Selesai</label>
+            <input v-model="form.endDate" type="date" class="w-full glass-input rounded-ios px-3 py-2.5 text-sm text-white outline-none focus:border-primary-400 transition-all" />
           </div>
         </div>
 
         <!-- Shared toggle -->
-        <div class="flex items-center justify-between bg-slate-50 rounded-ios px-4 py-3">
+        <div class="flex items-center justify-between glass-surface rounded-ios px-4 py-3">
           <div>
-            <p class="text-sm font-medium text-slate-800">Anggaran Bersama</p>
-            <p class="text-xs text-slate-500">Izinkan anggota lain berkontribusi</p>
+            <p class="text-sm font-medium text-white/90">Anggaran Bersama</p>
+            <p class="text-xs text-white/55">Izinkan anggota lain berkontribusi</p>
           </div>
           <button
             @click="form.isShared = !form.isShared"
             class="w-12 h-6 rounded-full transition-colors duration-200 relative"
-            :class="form.isShared ? 'bg-primary-600' : 'bg-slate-300'"
+            :class="form.isShared ? 'bg-primary-500' : 'bg-white/20'"
           >
             <div
               class="absolute top-0.5 w-5 h-5 bg-white rounded-full shadow transition-transform duration-200"

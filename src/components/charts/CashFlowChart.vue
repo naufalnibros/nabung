@@ -20,18 +20,18 @@
           />
         </div>
         <!-- Label -->
-        <span class="text-[10px] text-slate-400 font-medium">{{ point.label }}</span>
+        <span class="text-[10px] text-white/45 font-medium">{{ point.label }}</span>
       </div>
     </div>
     <!-- Legend -->
     <div class="flex gap-4 mt-2">
       <div class="flex items-center gap-1.5">
         <div class="w-2.5 h-2.5 rounded-sm bg-emerald-400" />
-        <span class="text-[11px] text-slate-500">Pemasukan</span>
+        <span class="text-[11px] text-white/55">Pemasukan</span>
       </div>
       <div class="flex items-center gap-1.5">
         <div class="w-2.5 h-2.5 rounded-sm bg-red-400" />
-        <span class="text-[11px] text-slate-500">Pengeluaran</span>
+        <span class="text-[11px] text-white/55">Pengeluaran</span>
       </div>
     </div>
   </div>

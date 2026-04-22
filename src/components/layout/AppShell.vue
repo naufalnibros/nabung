@@ -1,5 +1,5 @@
 <template>
-  <div class="flex flex-col h-screen max-w-md mx-auto bg-white relative overflow-hidden">
+  <div class="flex flex-col h-screen max-w-md mx-auto relative overflow-hidden">
     <!-- Main content area -->
     <main class="flex-1 overflow-y-auto no-scrollbar pb-20">
       <RouterView v-slot="{ Component }">
@@ -10,18 +10,18 @@
     </main>
 
     <!-- Bottom Navigation Bar (iOS style) -->
-    <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md bg-white/95 backdrop-blur-md border-t border-slate-200 shadow-ios-nav z-50 safe-bottom">
+    <nav class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md glass-header shadow-ios-nav z-50 safe-bottom">
       <div class="flex items-center justify-around px-2 pt-2 pb-1">
         <RouterLink
           v-for="tab in tabs"
           :key="tab.name"
           :to="tab.to"
-          class="flex flex-col items-center gap-0.5 px-3 py-1 rounded-xl transition-all duration-200 min-w-[56px]"
-          :class="isActive(tab.to) ? 'text-primary-600' : 'text-slate-400 hover:text-slate-600'"
+          class="flex flex-col items-center gap-0.5 px-3 py-1 rounded-lg transition-all duration-200 min-w-[56px]"
+          :class="isActive(tab.to) ? 'text-white' : 'text-white/40 hover:text-white/65'"
         >
           <component :is="tab.icon" class="w-6 h-6 transition-transform duration-200" :class="isActive(tab.to) ? 'scale-110' : ''" />
           <span class="text-[10px] font-medium leading-tight">{{ tab.label }}</span>
-          <span v-if="isActive(tab.to)" class="absolute top-0 w-8 h-0.5 bg-primary-500 rounded-full" />
+          <span v-if="isActive(tab.to)" class="absolute top-0 w-8 h-0.5 bg-blue-500/200 rounded-full" />
         </RouterLink>
       </div>
     </nav>

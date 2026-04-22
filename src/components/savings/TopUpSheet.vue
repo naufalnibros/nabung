@@ -6,65 +6,65 @@
 
   <!-- Sheet -->
   <Transition name="sheet">
-    <div v-if="modelValue" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md bg-white rounded-t-2xl z-50 shadow-ios-sheet">
+    <div v-if="modelValue" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md glass-sheet rounded-t-xl z-50 shadow-ios-sheet">
       <div class="flex justify-center pt-3 pb-2">
-        <div class="w-10 h-1 bg-slate-300 rounded-full" />
+        <div class="w-10 h-1 bg-white/25 rounded-full" />
       </div>
-      <div class="flex items-center justify-between px-5 pb-4 border-b border-slate-100">
-        <h2 class="text-lg font-semibold text-slate-900">Tambah Dana</h2>
-        <button @click="emit('update:modelValue', false)" class="text-slate-400 p-1">
+      <div class="flex items-center justify-between px-5 pb-4 border-b border-white/15">
+        <h2 class="text-lg font-semibold text-white">Tambah Dana</h2>
+        <button @click="emit('update:modelValue', false)" class="text-white/45 p-1">
           <XIcon class="w-5 h-5" />
         </button>
       </div>
       <div class="px-5 pt-4 pb-8 space-y-4">
         <!-- Goal info -->
-        <div class="bg-amber-50 rounded-ios px-4 py-3 flex justify-between">
-          <span class="text-sm text-amber-700">{{ goal.name }}</span>
-          <span class="text-sm font-semibold text-amber-700">{{ formatPercent(goal.currentAmount, goal.targetAmount) }}%</span>
+        <div class="bg-amber-500/15/80 backdrop-blur-sm border border-amber-100 rounded-ios px-4 py-3 flex justify-between">
+          <span class="text-sm text-amber-300">{{ goal.name }}</span>
+          <span class="text-sm font-semibold text-amber-300">{{ formatPercent(goal.currentAmount, goal.targetAmount) }}%</span>
         </div>
 
         <!-- Amount -->
         <div>
-          <label class="text-xs font-medium text-slate-500 mb-1 block">Nominal Setoran</label>
-          <div class="flex items-center bg-slate-50 border border-slate-200 rounded-ios px-4 py-3 focus-within:border-primary-400 focus-within:ring-2 focus-within:ring-primary-100 transition-all">
-            <span class="text-slate-500 text-sm mr-2 font-medium">Rp</span>
+          <label class="text-xs font-medium text-white/55 mb-1 block">Nominal Setoran</label>
+            <div class="flex items-center glass-input rounded-ios px-4 py-3 focus-within:border-primary-400 focus-within:ring-2 focus-within:ring-white/20 transition-all">
+            <span class="text-white/55 text-sm mr-2 font-medium">Rp</span>
             <input
               v-model="amountInput"
               type="number"
               inputmode="numeric"
               placeholder="0"
-              class="flex-1 bg-transparent text-slate-900 font-semibold text-xl outline-none placeholder:text-slate-300"
+              class="flex-1 bg-transparent text-white font-semibold text-xl outline-none placeholder:text-white/40"
               autofocus
             />
           </div>
-          <p v-if="errors.amount" class="text-xs text-red-500 mt-1">{{ errors.amount }}</p>
+          <p v-if="errors.amount" class="text-xs text-red-400 mt-1">{{ errors.amount }}</p>
         </div>
 
         <!-- Wallet balance -->
-        <div class="flex justify-between text-xs text-slate-500 px-1">
+        <div class="flex justify-between text-xs text-white/55 px-1">
           <span>Saldo {{ walletName }}</span>
-          <span class="font-medium text-slate-700">{{ formatCurrency(walletBalance) }}</span>
+          <span class="font-medium text-white/80">{{ formatCurrency(walletBalance) }}</span>
         </div>
 
         <!-- Note -->
         <div>
-          <label class="text-xs font-medium text-slate-500 mb-1 block">Catatan <span class="text-slate-400">(opsional)</span></label>
-          <input v-model="note" type="text" placeholder="Contoh: Bonus bulan ini" class="w-full bg-slate-50 border border-slate-200 rounded-ios px-4 py-3 text-sm text-slate-900 outline-none focus:border-primary-400 transition-all placeholder:text-slate-300" />
+          <label class="text-xs font-medium text-white/55 mb-1 block">Catatan <span class="text-white/45">(opsional)</span></label>
+          <input v-model="note" type="text" placeholder="Contoh: Bonus bulan ini" class="w-full glass-input rounded-ios px-4 py-3 text-sm text-white outline-none focus:border-primary-400 transition-all placeholder:text-white/40" />
         </div>
 
         <!-- Confirm modal -->
-        <div v-if="showConfirm" class="bg-slate-50 rounded-ios p-4 space-y-2">
-          <p class="text-sm font-semibold text-slate-800">Konfirmasi Setoran</p>
+        <div v-if="showConfirm" class="glass-surface rounded-ios p-4 space-y-2">
+          <p class="text-sm font-semibold text-white/90">Konfirmasi Setoran</p>
           <div class="flex justify-between text-sm">
-            <span class="text-slate-500">Nominal</span>
-            <span class="font-semibold text-emerald-600">+{{ formatCurrency(amount) }}</span>
+            <span class="text-white/55">Nominal</span>
+            <span class="font-semibold text-emerald-400">+{{ formatCurrency(amount) }}</span>
           </div>
           <div class="flex justify-between text-sm">
-            <span class="text-slate-500">Saldo setelah</span>
-            <span class="font-semibold text-slate-800">{{ formatCurrency(walletBalance - amount) }}</span>
+            <span class="text-white/55">Saldo setelah</span>
+            <span class="font-semibold text-white/90">{{ formatCurrency(walletBalance - amount) }}</span>
           </div>
           <div class="flex gap-2 mt-3">
-            <button @click="showConfirm = false" class="flex-1 py-2.5 rounded-ios border border-slate-200 text-sm text-slate-600 font-medium">Batal</button>
+            <button @click="showConfirm = false" class="flex-1 py-2.5 rounded-ios border border-white/25 text-sm text-white/70 font-medium bg-white/10">Batal</button>
             <button @click="handleConfirm" :disabled="saving" class="flex-1 py-2.5 rounded-ios bg-amber-500 text-white text-sm font-semibold disabled:opacity-50">
               {{ saving ? 'Menyimpan...' : 'Konfirmasi' }}
             </button>

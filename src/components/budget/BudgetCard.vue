@@ -1,6 +1,6 @@
 <template>
   <RouterLink :to="`/budget/${budget.id}`" class="block">
-    <div class="bg-white rounded-ios-xl shadow-ios-card p-4" :class="compact ? '' : ''">
+    <div class="glass-card rounded-ios-xl p-4">
       <div class="flex items-start justify-between mb-3">
         <div class="flex items-center gap-3">
           <div class="w-9 h-9 rounded-full flex items-center justify-center" :style="{ backgroundColor: budget.color + '20' }">
@@ -8,10 +8,10 @@
           </div>
           <div>
             <div class="flex items-center gap-2">
-              <p class="text-sm font-semibold text-slate-800">{{ budget.name }}</p>
-              <span v-if="budget.isShared" class="text-[10px] bg-violet-100 text-violet-700 px-1.5 py-0.5 rounded-full font-medium">Bersama</span>
+              <p class="text-sm font-semibold text-white/90">{{ budget.name }}</p>
+              <span v-if="budget.isShared" class="text-[10px] bg-violet-500/25 text-violet-300 px-1.5 py-0.5 rounded-full font-medium">Bersama</span>
             </div>
-            <p class="text-xs text-slate-500">{{ formatCurrency(budget.spent) }} / {{ formatCurrency(budget.limit) }}</p>
+            <p class="text-xs text-white/55">{{ formatCurrency(budget.spent) }} / {{ formatCurrency(budget.limit) }}</p>
           </div>
         </div>
         <span class="text-xs font-semibold px-2 py-1 rounded-full" :class="statusClass">
@@ -20,7 +20,7 @@
       </div>
 
       <!-- Progress Bar -->
-      <div class="h-2 bg-slate-100 rounded-full overflow-hidden">
+      <div class="h-2 bg-white/15 rounded-full overflow-hidden">
         <div
           class="h-full rounded-full transition-all duration-700"
           :class="progressColor"
@@ -30,10 +30,10 @@
 
       <!-- Remaining -->
       <div class="flex justify-between items-center mt-2" v-if="!compact">
-        <span class="text-xs text-slate-500">Sisa anggaran</span>
-        <span class="text-xs font-semibold" :class="remaining >= 0 ? 'text-slate-700' : 'text-red-600'">
+        <span class="text-xs text-white/55">Sisa anggaran</span>
+        <span class="text-xs font-semibold" :class="remaining >= 0 ? 'text-white/80' : 'text-red-400'">
           {{ formatCurrency(Math.abs(remaining)) }}
-          <span v-if="remaining < 0" class="text-red-500"> (melebihi)</span>
+          <span v-if="remaining < 0" class="text-red-400"> (melebihi)</span>
         </span>
       </div>
     </div>

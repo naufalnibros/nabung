@@ -6,11 +6,11 @@
 
   <!-- Modal -->
   <Transition name="modal">
-    <div v-if="modelValue" class="fixed inset-x-4 top-1/2 -translate-y-1/2 max-w-md mx-auto bg-white rounded-2xl z-50 shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
+    <div v-if="modelValue" class="fixed inset-x-4 top-1/2 -translate-y-1/2 max-w-md mx-auto glass-sheet rounded-xl z-50 shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
       <!-- Header -->
-      <div class="px-5 py-4 border-b border-slate-100 flex items-center justify-between flex-shrink-0">
-        <h2 class="text-lg font-semibold text-slate-900">Buat Target Tabungan</h2>
-        <button @click="emit('update:modelValue', false)" class="text-slate-400 p-1">
+      <div class="px-5 py-4 border-b border-white/15 flex items-center justify-between flex-shrink-0">
+        <h2 class="text-lg font-semibold text-white">Buat Target Tabungan</h2>
+        <button @click="emit('update:modelValue', false)" class="text-white/45 p-1">
           <XIcon class="w-5 h-5" />
         </button>
       </div>
@@ -18,75 +18,75 @@
       <div class="px-5 py-4 space-y-4 overflow-y-auto flex-1">
         <!-- Goal name -->
         <div>
-          <label class="text-xs font-medium text-slate-500 mb-1 block">Nama Target</label>
+          <label class="text-xs font-medium text-white/55 mb-1 block">Nama Target</label>
           <input
             v-model="form.name"
             type="text"
             placeholder="Contoh: Laptop Baru"
-            class="w-full bg-slate-50 border border-slate-200 rounded-ios px-4 py-3 text-sm text-slate-900 outline-none focus:border-primary-400 focus:ring-2 focus:ring-primary-100 transition-all placeholder:text-slate-300"
+            class="w-full glass-input rounded-ios px-4 py-3 text-sm text-white outline-none focus:border-primary-400 focus:ring-2 focus:ring-white/20 transition-all placeholder:text-white/40"
           />
-          <p v-if="errors.name" class="text-xs text-red-500 mt-1">{{ errors.name }}</p>
+          <p v-if="errors.name" class="text-xs text-red-400 mt-1">{{ errors.name }}</p>
         </div>
 
         <!-- Target amount -->
         <div>
-          <label class="text-xs font-medium text-slate-500 mb-1 block">Nominal Target</label>
-          <div class="flex items-center bg-slate-50 border border-slate-200 rounded-ios px-4 py-3 focus-within:border-primary-400 focus-within:ring-2 focus-within:ring-primary-100 transition-all">
-            <span class="text-slate-500 text-sm mr-2 font-medium">Rp</span>
+          <label class="text-xs font-medium text-white/55 mb-1 block">Nominal Target</label>
+            <div class="flex items-center glass-input rounded-ios px-4 py-3 focus-within:border-primary-400 focus-within:ring-2 focus-within:ring-white/20 transition-all">
+            <span class="text-white/55 text-sm mr-2 font-medium">Rp</span>
             <input
               v-model="targetInput"
               type="number"
               inputmode="numeric"
               placeholder="0"
-              class="flex-1 bg-transparent text-slate-900 font-semibold text-lg outline-none placeholder:text-slate-300"
+              class="flex-1 bg-transparent text-white font-semibold text-lg outline-none placeholder:text-white/40"
             />
           </div>
-          <p v-if="errors.targetAmount" class="text-xs text-red-500 mt-1">{{ errors.targetAmount }}</p>
+          <p v-if="errors.targetAmount" class="text-xs text-red-400 mt-1">{{ errors.targetAmount }}</p>
         </div>
 
         <!-- Deadline -->
         <div>
-          <label class="text-xs font-medium text-slate-500 mb-1 block">Target Tanggal Tercapai</label>
-          <input v-model="form.deadline" type="date" :min="minDate" class="w-full bg-slate-50 border border-slate-200 rounded-ios px-4 py-3 text-sm text-slate-900 outline-none focus:border-primary-400 transition-all" />
-          <p v-if="errors.deadline" class="text-xs text-red-500 mt-1">{{ errors.deadline }}</p>
+          <label class="text-xs font-medium text-white/55 mb-1 block">Target Tanggal Tercapai</label>
+          <input v-model="form.deadline" type="date" :min="minDate" class="w-full glass-input rounded-ios px-4 py-3 text-sm text-white outline-none focus:border-primary-400 transition-all" />
+          <p v-if="errors.deadline" class="text-xs text-red-400 mt-1">{{ errors.deadline }}</p>
         </div>
 
         <!-- Source wallet -->
         <div>
-          <label class="text-xs font-medium text-slate-500 mb-1 block">Rekening Sumber</label>
-          <select v-model="form.walletId" class="w-full bg-slate-50 border border-slate-200 rounded-ios px-4 py-3 text-sm text-slate-900 outline-none focus:border-primary-400 transition-all">
+          <label class="text-xs font-medium text-white/55 mb-1 block">Rekening Sumber</label>
+          <select v-model="form.walletId" class="w-full glass-input rounded-ios px-4 py-3 text-sm text-white outline-none focus:border-primary-400 transition-all">
             <option v-for="w in wallets" :key="w.id" :value="w.id">{{ w.icon }} {{ w.name }}</option>
           </select>
         </div>
 
         <!-- Note -->
         <div>
-          <label class="text-xs font-medium text-slate-500 mb-1 block">Catatan Motivasi <span class="text-slate-400">(opsional)</span></label>
-          <input v-model="form.note" type="text" placeholder="Tulis motivasi Anda..." class="w-full bg-slate-50 border border-slate-200 rounded-ios px-4 py-3 text-sm text-slate-900 outline-none focus:border-primary-400 transition-all placeholder:text-slate-300" />
+          <label class="text-xs font-medium text-white/55 mb-1 block">Catatan Motivasi <span class="text-white/45">(opsional)</span></label>
+          <input v-model="form.note" type="text" placeholder="Tulis motivasi Anda..." class="w-full glass-input rounded-ios px-4 py-3 text-sm text-white outline-none focus:border-primary-400 transition-all placeholder:text-white/40" />
         </div>
 
         <!-- Estimation callout -->
-        <div v-if="monthlySaving > 0" class="bg-blue-50 border border-blue-200 rounded-ios p-3">
-          <p class="text-xs text-blue-700">
+        <div v-if="monthlySaving > 0" class="bg-blue-500/20 border border-blue-400/30 rounded-ios p-3">
+          <p class="text-xs text-blue-200">
             💡 Untuk mencapai target ini, Anda perlu menabung
             <strong>{{ formatCurrency(monthlySaving) }}</strong> per bulan.
           </p>
         </div>
 
         <!-- Shared toggle -->
-        <div class="flex items-center justify-between bg-slate-50 rounded-ios px-4 py-3">
+        <div class="flex items-center justify-between glass-surface rounded-ios px-4 py-3">
           <div>
-            <p class="text-sm font-medium text-slate-800">Tabungan Bersama</p>
-            <p class="text-xs text-slate-500">Undang orang lain untuk berkontribusi</p>
+            <p class="text-sm font-medium text-white/90">Tabungan Bersama</p>
+            <p class="text-xs text-white/55">Undang orang lain untuk berkontribusi</p>
           </div>
-          <button @click="form.isShared = !form.isShared" class="w-12 h-6 rounded-full transition-colors duration-200 relative" :class="form.isShared ? 'bg-primary-600' : 'bg-slate-300'">
+          <button @click="form.isShared = !form.isShared" class="w-12 h-6 rounded-full transition-colors duration-200 relative" :class="form.isShared ? 'bg-primary-500' : 'bg-white/20'">
             <div class="absolute top-0.5 w-5 h-5 bg-white rounded-full shadow transition-transform duration-200" :class="form.isShared ? 'translate-x-6' : 'translate-x-0.5'" />
           </button>
         </div>
       </div>
 
       <!-- Footer -->
-      <div class="px-5 pb-6 pt-3 border-t border-slate-100 flex-shrink-0">
+      <div class="px-5 pb-6 pt-3 border-t border-white/15 flex-shrink-0">
         <button @click="handleSave" :disabled="saving" class="w-full bg-primary-600 hover:bg-primary-700 disabled:opacity-50 text-white font-semibold py-3.5 rounded-ios-lg transition-all active:scale-[0.98]">
           {{ saving ? 'Menyimpan...' : 'Buat Target Tabungan' }}
         </button>
