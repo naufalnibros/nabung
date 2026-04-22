@@ -6,7 +6,7 @@
 
   <!-- Sheet -->
   <Transition name="sheet">
-    <div v-if="modelValue" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md glass-sheet rounded-t-xl z-50 shadow-ios-sheet">
+    <div v-if="modelValue" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md glass-sheet rounded-t-lg z-50 shadow-ios-sheet">
       <div class="flex justify-center pt-3 pb-2">
         <div class="w-10 h-1 bg-white/25 rounded-full" />
       </div>

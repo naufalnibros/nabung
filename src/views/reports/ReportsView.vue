@@ -8,7 +8,7 @@
 
     <!-- Period selector -->
     <div class="px-5 py-4">
-      <div class="flex gap-2 glass-pill rounded-xl p-1">
+      <div class="flex gap-2 glass-pill rounded-lg p-1">
         <button
           v-for="p in periods"
           :key="p.value"

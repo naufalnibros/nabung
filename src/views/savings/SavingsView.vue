@@ -6,7 +6,7 @@
         <h1 class="text-xl font-bold text-white">Tabungan</h1>
         <button
           @click="showCreateModal = true"
-          class="flex items-center gap-1.5 bg-primary-600 text-white text-sm font-medium px-3.5 py-2 rounded-xl active:scale-95 transition-transform"
+          class="flex items-center gap-1.5 bg-primary-600 text-white text-sm font-medium px-3.5 py-2 rounded-lg active:scale-95 transition-transform"
         >
           <PlusIcon class="w-4 h-4" />
           Buat Target

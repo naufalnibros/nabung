@@ -12,7 +12,7 @@
   <Transition name="sheet">
     <div
       v-if="modelValue"
-      class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md glass-sheet rounded-t-xl z-50 shadow-ios-sheet pb-safe"
+      class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md glass-sheet rounded-t-lg z-50 shadow-ios-sheet pb-safe"
     >
       <!-- Handle -->
       <div class="flex justify-center pt-3 pb-2">
@@ -33,7 +33,7 @@
           v-for="t in types"
           :key="t.value"
           @click="form.type = t.value"
-          class="flex-1 py-2 rounded-xl text-sm font-medium transition-all"
+          class="flex-1 py-2 rounded-lg text-sm font-medium transition-all"
           :class="form.type === t.value ? t.activeClass : 'bg-white/10 text-white/50'"
         >
           {{ t.label }}

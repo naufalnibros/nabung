@@ -30,12 +30,12 @@ export default {
         saving: '#f59e0b',
       },
       fontFamily: {
-        sans: ['-apple-system', 'BlinkMacSystemFont', 'SF Pro Display', 'Segoe UI', 'sans-serif'],
+        sans: ['Poppins', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'sans-serif'],
       },
       borderRadius: {
-        'ios': '8px',
-        'ios-lg': '10px',
-        'ios-xl': '14px',
+        'ios': '6px',
+        'ios-lg': '8px',
+        'ios-xl': '12px',
       },
       boxShadow: {
         'ios-card': '0 2px 12px rgba(0,0,0,0.06)',

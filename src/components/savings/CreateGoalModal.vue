@@ -6,7 +6,7 @@
 
   <!-- Modal -->
   <Transition name="modal">
-    <div v-if="modelValue" class="fixed inset-x-4 top-1/2 -translate-y-1/2 max-w-md mx-auto glass-sheet rounded-xl z-50 shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
+    <div v-if="modelValue" class="fixed inset-x-4 top-1/2 -translate-y-1/2 max-w-md mx-auto glass-sheet rounded-lg z-50 shadow-2xl overflow-hidden max-h-[90vh] flex flex-col">
       <!-- Header -->
       <div class="px-5 py-4 border-b border-white/15 flex items-center justify-between flex-shrink-0">
         <h2 class="text-lg font-semibold text-white">Buat Target Tabungan</h2>

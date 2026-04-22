@@ -6,7 +6,7 @@
         <h1 class="text-xl font-bold text-white">Anggaran</h1>
         <button
           @click="showCreateSheet = true"
-          class="flex items-center gap-1.5 bg-primary-600 text-white text-sm font-medium px-3.5 py-2 rounded-xl active:scale-95 transition-transform"
+          class="flex items-center gap-1.5 bg-primary-600 text-white text-sm font-medium px-3.5 py-2 rounded-lg active:scale-95 transition-transform"
         >
           <PlusIcon class="w-4 h-4" />
           Buat Anggaran
@@ -32,7 +32,7 @@
 
     <!-- Budget tabs -->
     <div class="px-5 py-4">
-      <div class="flex gap-2 glass-pill rounded-xl p-1">
+      <div class="flex gap-2 glass-pill rounded-lg p-1">
         <button
           v-for="tab in tabs"
           :key="tab.value"
