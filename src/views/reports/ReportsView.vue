@@ -84,6 +84,27 @@
       </div>
     </div>
 
+    <!-- Recent Transactions preview -->
+    <div class="px-5 mb-4">
+      <div class="glass-card rounded-ios-xl overflow-hidden">
+        <div class="flex items-center justify-between px-4 pt-4 pb-3 border-b border-white/10">
+          <h2 class="font-semibold text-white/90">Transaksi Terbaru</h2>
+          <RouterLink to="/transactions" class="text-xs text-primary-300 font-medium flex items-center gap-1">
+            Lihat selengkapnya
+            <ChevronRightIcon class="w-3.5 h-3.5" />
+          </RouterLink>
+        </div>
+        <TransactionItem
+          v-for="tx in recentTransactions"
+          :key="tx.id"
+          :transaction="tx"
+        />
+        <div v-if="!recentTransactions.length" class="py-8 text-center text-white/45 text-sm">
+          Belum ada transaksi
+        </div>
+      </div>
+    </div>
+
     <!-- Export buttons -->
     <div class="px-5 mb-6 space-y-2">
       <button class="w-full flex items-center justify-center gap-2 bg-white/10 text-white/80 border border-white/20 py-3.5 rounded-ios-lg text-sm font-semibold active:scale-[0.98] transition-all">
@@ -100,16 +121,23 @@
 
 <script setup lang="ts">
 import { ref, computed, onMounted } from 'vue'
-import { TrendingUpIcon, TrendingDownIcon, FileTextIcon, TableIcon } from 'lucide-vue-next'
+import { TrendingUpIcon, TrendingDownIcon, FileTextIcon, TableIcon, ChevronRightIcon } from 'lucide-vue-next'
 import { api } from '../../lib/api'
 import { useCategoryStore } from '../../stores/categories'
+import { useTransactionStore } from '../../stores/transactions'
+import { useWalletStore } from '../../stores/wallets'
 import type { DashboardSummary } from '../../types'
 import { formatCurrency } from '../../lib/utils'
 import CashFlowChart from '../../components/charts/CashFlowChart.vue'
+import TransactionItem from '../../components/transactions/TransactionItem.vue'
 
 const categoryStore = useCategoryStore()
+const transactionStore = useTransactionStore()
+const walletStore = useWalletStore()
 const dashboard = ref<DashboardSummary | null>(null)
 const activePeriod = ref('monthly')
+
+const recentTransactions = computed(() => transactionStore.sortedTransactions.slice(0, 5))
 
 const periods = [
   { value: 'weekly', label: 'Minggu Ini' },
@@ -130,7 +158,11 @@ const categoryBreakdown = computed(() =>
 )
 
 onMounted(async () => {
-  await categoryStore.fetchCategories()
+  await Promise.all([
+    categoryStore.fetchCategories(),
+    transactionStore.fetchTransactions(),
+    walletStore.fetchWallets(),
+  ])
   const { data } = await api.getDashboard()
   dashboard.value = data
 })

@@ -38,8 +38,8 @@
     </div>
 
     <!-- Wallet Scroll -->
-    <div class="px-5 -mt-2 mb-4">
-      <div class="flex gap-3 overflow-x-auto no-scrollbar py-3">
+    <div class="mt-2 mb-4">
+      <div class="flex gap-3 overflow-x-auto no-scrollbar py-3 px-5">
         <div
           v-for="wallet in wallets"
           :key="wallet.id"

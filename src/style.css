@@ -84,4 +84,6 @@
 
   .no-scrollbar::-webkit-scrollbar { display: none; }
   .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  /* clipToPadding=false: trailing padding respected when scrolled to end (flex trick) */
+  .no-scrollbar.flex::after { content: ''; display: block; flex-shrink: 0; min-width: 1px; }
 }

@@ -17,7 +17,7 @@ const router = createRouter({
           path: 'transactions',
           name: 'transactions',
           component: () => import('../views/transactions/TransactionsView.vue'),
-          meta: { title: 'Transaksi' },
+          meta: { title: 'Transaksi', hideNav: true },
         },
         {
           path: 'budget',
